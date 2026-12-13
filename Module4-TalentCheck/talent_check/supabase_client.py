@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 """Minimal Supabase (PostgREST) reader using only the standard library.
 
 Why not supabase-py?  This module only needs `select *` on two read-only tables; PostgREST over HTTPS
@@ -74,7 +74,7 @@ def fetch_table(url: str, key: str, table: str, *, timeout: float = 10.0,
         if len(page) < page_size:
             break
         start += page_size
-=======
+
 """Fail-closed Supabase reads with stable ordering and pagination."""
 def create_supabase_client():
     from .config import SUPABASE_URL,SUPABASE_KEY
@@ -103,5 +103,5 @@ def read_table(client,table,order_column='id'):
         if len(batch)<SUPABASE_PAGE_SIZE: break
         offset+=len(batch)
     if not rows: raise RuntimeError(f'Supabase table {table} is empty or unreadable.')
->>>>>>> 4c9d1dbefd237039dacabfd3cd53abe17201b131
+
     return rows

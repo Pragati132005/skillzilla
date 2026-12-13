@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 """Readiness score + per-skillset gap breakdown (the Module 4 output).
 
 Definition of "ready" (a design decision the brief asks the team to make explicitly):
@@ -129,7 +129,7 @@ def compare(profile: NormalisedProfile, estimates: Dict[str, CategoryEstimate], 
         "scoring_version": SCORING_VERSION,
         "warnings": warnings,
     }
-=======
+
 import re
 from .schemas import CATEGORIES,CATEGORY_ALIASES
 from .repository import load_skill_topics,load_company_levels
@@ -246,4 +246,4 @@ def score_profile(profile,company):
  }
     
     
->>>>>>> 4c9d1dbefd237039dacabfd3cd53abe17201b131
+

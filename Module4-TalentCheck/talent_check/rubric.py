@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 """Level rubric: what each of the 10 levels of each skillset actually covers (STAGIN_1.CSV)."""
 from __future__ import annotations
 
@@ -60,10 +60,13 @@ def load_rubric_csv(path: str) -> Rubric:
     except OSError as exc:
         raise CompanyDataError(f"Cannot read rubric CSV {path}: {exc}")
     return rubric_from_rows(list(csv.DictReader(io.StringIO(text))), source=path)
-=======
+
 """Rubric integrity checks and canonical category mapping."""
 from .schemas import CATEGORIES,CATEGORY_ALIASES
-from .level_estimator import norm
+import re
+
+def norm(value):
+    return re.sub(r"\s+", " ", str(value or "").strip().lower())
 
 def validate_rubric(topics):
     required={'skill_area','level_num','topics'}
@@ -87,4 +90,4 @@ def validate_benchmarks(rows,columns):
             m=re.match(r'^\s*(10|[1-9])(?:\s*(?:-|$))',str(row[col]))
             if not m: raise RuntimeError(f'Invalid benchmark level for {row.companies}/{cat}: {row[col]!r}')
     return True
->>>>>>> 4c9d1dbefd237039dacabfd3cd53abe17201b131
+

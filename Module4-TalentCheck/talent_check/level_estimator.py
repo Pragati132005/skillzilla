@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 """Estimate a candidate's level (0-10) in each of the 12 skillsets from the evidence in a profile.
 
 Why not just "low -> 2"?  Because the same word hides very different people.  Every claim is turned
@@ -213,7 +213,7 @@ def estimate_levels(profile: NormalisedProfile, rubric: Optional[Rubric] = None,
 
 def bloom_label(rank: int) -> Optional[str]:
     return BLOOM_LABEL.get(rank)
-=======
+
 """Deterministic rubric-driven proficiency estimator with deduplicated evidence."""
 import re
 from .schemas import CATEGORIES
@@ -257,4 +257,4 @@ def estimate_level(cat,evidence,topics):
     if level>=7 and len(distinct)<4: level=min(level,6)
     if level>=5 and len(distinct)<2: level=min(level,4)
     return max(1,min(10,level))
->>>>>>> 4c9d1dbefd237039dacabfd3cd53abe17201b131
+

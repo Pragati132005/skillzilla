@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 """Central constants + environment-driven settings."""
 from __future__ import annotations
 
@@ -163,7 +163,7 @@ def load_settings(read_dotenv: bool = True) -> Settings:
         cors_origins=[o.strip() for o in origins.split(",") if o.strip()],
         data_dir=os.path.join(base, "data"),
     )
-=======
+
 from pathlib import Path
 import os
 from dotenv import load_dotenv
@@ -179,4 +179,4 @@ SUPABASE_COMPANY_LEVELS_TABLE=os.getenv('SUPABASE_COMPANY_LEVELS_TABLE','staging
 STRICT_SOURCE_MODE=os.getenv('TALENT_CHECK_SOURCE_MODE','supabase').strip().lower()=='supabase'
 SUPABASE_PAGE_SIZE=int(os.getenv('SUPABASE_PAGE_SIZE','500'))
 SUPABASE_MAX_ROWS=int(os.getenv('SUPABASE_MAX_ROWS','50000'))
->>>>>>> 4c9d1dbefd237039dacabfd3cd53abe17201b131
+

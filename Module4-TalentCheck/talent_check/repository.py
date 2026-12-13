@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 """Where the company + rubric data come from.
 
 Priority (TALENT_CHECK_SOURCE=auto):  Supabase  ->  last good in-memory copy  ->  bundled CSV snapshot.
@@ -118,7 +118,7 @@ class DataRepository:
         return {"companies": len(directory), "data_source": source,
                 "supabase_configured": self.settings.supabase_configured,
                 "last_error": self.last_error, "warnings": directory.warnings[:20]}
-=======
+
 from functools import lru_cache
 import pandas as pd
 from .config import *
@@ -155,5 +155,7 @@ def _companies(df):
 def load_skill_topics(): return _topics(_read(SUPABASE_SKILL_TOPICS_TABLE,SKILL_TOPICS_CSV))
 @lru_cache(maxsize=1)
 def load_company_levels(): return _companies(_read(SUPABASE_COMPANY_LEVELS_TABLE,COMPANY_LEVELS_CSV))
-def clear_cache(): load_skill_topics.cache_clear(); load_company_levels.cache_clear()
->>>>>>> 4c9d1dbefd237039dacabfd3cd53abe17201b131
+
+def clear_cache():
+    load_skill_topics.cache_clear()
+    load_company_levels.cache_clear()

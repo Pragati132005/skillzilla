@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 """Turns the saved profile from Module 3 (Profile Builder) into clean evidence units.
 
 Accepted input is deliberately tolerant - Module 3 is built by someone else and will evolve:
@@ -252,7 +252,7 @@ def normalise_profile(profile: Any) -> NormalisedProfile:
     if not units:
         w.append("Profile contains no skills or evidence - every skillset will score 0")
     return out
-=======
+
 
 """Adapter for Module 3 saved-profile JSON.
 
@@ -334,4 +334,4 @@ def adapt_profile(payload):
 
     # Keep the original Module 3 data; no fields are deliberately removed.
     return profile
->>>>>>> 4c9d1dbefd237039dacabfd3cd53abe17201b131
+
